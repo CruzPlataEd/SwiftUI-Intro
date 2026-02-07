@@ -8,14 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    let pokemon = PokemonLoaderServices.shared.pokemon
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationSplitView{
+            List{
+                ForEach(pokemon){ pokemon in
+                    NavigationLink{
+                        PokemonDetailView(pokemon: pokemon)
+                    }label: {
+                        PokemonRow(pokemon: pokemon)
+                    }
+                }
+            }
+        } detail: {
+            Text("Select a pokemon")
         }
-        .padding()
     }
 }
 
